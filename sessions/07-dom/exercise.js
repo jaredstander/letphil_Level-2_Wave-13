@@ -1,5 +1,6 @@
 // 1. M2 — start it
 // Read the brief. Get as far as the render pattern.
+    // Done, please see the app.js and associated files in the milestones/expense-tracker-starter folder for this work.
 
 // 2. Modify
 
