@@ -4,16 +4,33 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Expense Tracker</title>
-
-  <!-- Part 2 (session 7): rename M2-starter.css to style.css, put it in
-       this folder, and uncomment the line below. -->
-  <!-- <link rel="stylesheet" href="style.css" /> -->
+  <!-- Rename M2-starter.css to style.css and it loads here. -->
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <h1>Expense Tracker</h1>
 
-  <!-- Part 1: nothing goes here yet. Everything happens in the Console.
-       Part 2: this is where your form, summary and list will live. -->
+  <!-- TODO: a form with an input for the label, an input for the amount,
+       a way to pick a category, and a button. Give each one an id. -->
+  <form>
+    <p><label for="amount">Amount</label><br /><input id="amount" name="amount" type="number" /></p>
+    <p><label for="category">Category</label><br />
+      <select id="category" name="category" aria-label="Add New Expense Form">
+        <option value="" required>Select a Category</option>
+        <option value="business" required>Business</option>
+        <option value="emergency" required>Emergency</option>
+        <option value="personal" required>Personal</option>
+        <option value="utility" required>Utility</option>
+      </select>
+    </p>
+    <p><button type="button" id="submit">Submit</button></p>
+  </form>
+
+  <!-- TODO: an element for the summary line, with an id -->
+  <h2 id="summary"></h2>
+
+  <!-- TODO: an empty <ul> with an id — render() fills this -->
+    <ul id="expense-list"></ul>
 
   <script src="app.js" defer></script>
 </body>

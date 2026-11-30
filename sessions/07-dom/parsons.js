@@ -37,3 +37,41 @@ function render() { // A
 } // F
 
 render();
+
+
+
+//parsons problem 2 - The goal is to create a function that takes a task object, creates an HTML <li> element, adds a CSS class if the task is completed, and returns the element.
+
+// HTML CODE:
+//   <h1>My Tasks</h1>
+//   <ul id="task-list"></ul>
+
+// CSS CODE:
+// .done {
+//   text-decoration: line-through;
+//   color: gray;
+// }
+
+const tasks2 = [
+  { title: "Buy milk", isDone: true },
+  { title: "Call bank", isDone: false },
+  { title: "Study JavaScript", isDone: true },
+];
+
+const list2 = document.querySelector("#task-list");
+
+// A   function createTaskElement({ title, isDone }) {
+// B   const item = document.createElement("li");
+// C   item.textContent = title;
+// D   if (isDone) { item.classList.add("done"); }
+// E   return item;
+// F   }
+// X   item.textContent = task.title;
+
+function createTaskElement({ title, isDone }) { // A
+  const item = document.createElement("li"); // B
+  item.textContent = title; // C
+  if (isDone) { item.classList.add("done"); } // D
+  return item; // E
+} // F
+item.textContent = task.title; // X

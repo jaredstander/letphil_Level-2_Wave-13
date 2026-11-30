@@ -20,63 +20,78 @@
 // Example of the shape, from the brief:
 //   { label: "Internet", amount: 45, category: "home", isPaid: false }
 
-// Stage 1 — start now, after Session 4
-    // - [ ] **Design check** at the top of your file, as a comment: what shape is an expense, in plain English — and one example expense
-    // - [ ] An array of **at least 5 expenses**. Each needs at least:
+// M1 Stage 1 — start now, after Session 4
+    // - [X] **Design check** at the top of your file, as a comment: what shape is an expense, in plain English — and one example expense
+    // - [X] An array of **at least 5 expenses**. Each needs at least:
     //   - a label (text)
     //   - an amount (a **number** — not `"45"`)
     //   - a category (text)
     //   - whether it's paid (a boolean)
-    // - [ ] Mix it up: some paid, some unpaid, at least 2 categories, at least one over $100
-    // - [ ] `describeExpense(expense)` — **returns** a sentence about one expense, like `Internet — $45 (home, unpaid)`
-    // - [ ] `getPriority(expense)` — **returns** a label using `if` / `else if`: `"Paid"` for paid expenses, `"Pay first"` for unpaid ones over $100, `"Unpaid"` for the rest. **Add a comment explaining why your checks are in that order**
-    // - [ ] Output: log `describeExpense` and `getPriority` for a few expenses, by index — `expenses[0]`, `expenses[1]`…
+    // - [X] Mix it up: some paid, some unpaid, at least 2 categories, at least one over $100
+    // - [X] `describeExpense(expense)` — **returns** a sentence about one expense, like `Internet — $45 (home, unpaid)`
+    // - [X] `getPriority(expense)` — **returns** a label using `if` / `else if`: `"Paid"` for paid expenses, `"Pay first"` for unpaid ones over $100, `"Unpaid"` for the rest. **Add a comment explaining why your checks are in that order**
+    // - [X] Output: log `describeExpense` and `getPriority` for a few expenses, by index — `expenses[0]`, `expenses[1]`…
 
-// ### Stage 2 — after Session 5 (loops)
-    // - [ ] Replace the by-index lines with a **loop** that describes every expense
-    // - [ ] `getTotal(expenses)` — **returns** the total of all amounts
-    // - [ ] `getUnpaidTotal(expenses)` — **returns** the total still to pay
-    // - [ ] Use **destructuring** at least once
+// ### M1 Stage 2 — after Session 5 (loops)
+    // - [X] Replace the by-index lines with a **loop** that describes every expense
+    // - [X] `getTotal(expenses)` — **returns** the total of all amounts
+    // - [X] `getUnpaidTotal(expenses)` — **returns** the total still to pay
+    // - [X] Use **destructuring** at least once
 
 /*
-    Feedback after Stage 1:
+    Feedback after M1 Stage 1:
 
-    • Stage 1 (design check): the comment at the top still has the starter questions. Add your own answer: the shape of an expense in plain English, plus one example.
+    • M1 Stage 1 (design check): the comment at the top still has the starter questions. Add your own answer: the shape of an expense in plain English, plus one example.
     I added an answer to this question in the comment starting line 13.
     [DONE]
 
-    • Stage 1 (getPriority): it returns the right labels, but the brief asks for a comment explaining why your checks are in that order.
+    • M1 Stage 1 (getPriority): it returns the right labels, but the brief asks for a comment explaining why your checks are in that order.
     I added a comment to explain the order I chose on line 81.
     [DONE]
 
-    • Stage 2 (loops): all three loops use for(expense of expenses) with nothing in front of expense. What keyword belongs there?
+    • M1 Stage 2 (loops): all three loops use for(expense of expenses) with nothing in front of expense. What keyword belongs there?
     [DONE]
     This was similar to the issue I had with Session 5 Loops and Destructuring. I am missing the "const" keyboard that comes before X in for(X of Y). This is needed to properly scope the variable X that you're using as the individual items in the collection Y. This has been updated in the code below.
 
-    • Stage 2 (output): getTotal and getUnpaidTotal are written but never used in the output section, so the totals never show.
+    • M1 Stage 2 (output): getTotal and getUnpaidTotal are written but never used in the output section, so the totals never show.
     I added output lines on lines 141 and 142 to show the total and unpaid total after the individual task description output.
     [DONE]
 */
 
+// M2 Stage 1
+    // - [X] Three files: `index.html`, `style.css`, `app.js`, with `<script src="app.js" defer></script>`
+    // - [X] Your M1 expenses array, with **an `id` added to every expense** (just number them 1, 2, 3 for now)
+    // - [X] `createExpenseElement(expense)` — **destructure in the parameters**, return **one** `<li>`. It does not touch the page
+    // - [X] `render()` — clears the list, loops the data, appends one element per expense
+    // - [X] **One CSS class** that changes how paid expenses look — faded, a different edge, whatever you like. JavaScript adds the class; CSS decides the look (the empty `.paid` rule in the starter file is where it goes)
+    // - [X] A **summary line** on the page: how much is still unpaid, and how many expenses there are. Reuse your M1 functions
+    // - [X] An **empty state**: with no expenses, the list is empty and the summary says something sensible
+    // - [X] `render()` called once at the bottom
+
+
 // ---------- data ----------
 
-// Stage 1
+// M1 Stage 1
 const expenses = [
-    { label: "Cell Phone", amount: 15, category: "utility", paid: true },
-    { label: "Internet", amount: 80, category: "utility", paid: false },
-    { label: "Car Repairs", amount: 150, category: "emergency", paid: true },
-    { label: "Laptop Charger", amount: 50, category: "personal", paid: true },
-    { label: "Video Game Console", amount: 400, category: "personal", paid: false },
+    { /* M2 Stage 1 */ id: 0, label: "Cell Phone", amount: 15, category: "utility", paid: true },
+    { /* M2 Stage 1 */ id: 1, label: "Internet", amount: 80, category: "utility", paid: false },
+    { /* M2 Stage 1 */ id: 2, label: "Car Repairs", amount: 150, category: "emergency", paid: true },
+    { /* M2 Stage 1 */ id: 3, label: "Laptop Charger", amount: 50, category: "personal", paid: true },
+    { /* M2 Stage 1 */ id: 4, label: "Video Game Console", amount: 400, category: "personal", paid: false },
 ];
+
+// M2 Stage 1
+const summaryElem = document.getElementById("summary");
+const listContainer = document.getElementById("expense-list");
 
 // ---------- functions ----------
 
-// Stage 1
+// M1 Stage 1
 function describeExpense(expense) {
     return `${expense.label} — $${expense.amount} (${expense.category}, ${getPriority(expense)})`;
 }
 
-// Stage 1
+// M1 Stage 1
 function getPriority(expense) {
     // Why this order: You want to order high priority items first. If you looked for just unpaid items first, you wouldn't be able to check the amount, which is the other condition that determines high priority. Then, after high priority was checked for, there is only paid and unpaid. I checked for paid because I like checking for truthy values instead of using ! operators whenever possible. And then the last item is just an else because if it's not high priority but isn't paid, then it's a normal unpaid item.
     if(expense.amount > 100 && !expense.paid) {
@@ -88,7 +103,7 @@ function getPriority(expense) {
     }
 }
 
-// Stage 2
+// M1 Stage 2
 function getTotal(expenses) {
     let total = 0;
 
@@ -100,7 +115,7 @@ function getTotal(expenses) {
     return total;
 }
 
-// Stage 2
+// M1 Stage 2
 function getUnpaidTotal(expenses) {
     let unpaidTotal = 0;
 
@@ -114,9 +129,50 @@ function getUnpaidTotal(expenses) {
     return unpaidTotal;
 }
 
+// M2 Stage 1
+function createExpenseElement({label, amount, category, paid}, priority) {
+    const newExpenseElem = document.createElement("li");
+    newExpenseElem.textContent = `${label} — $${amount} (${category}, ${priority})`;
+    if(paid) {
+        newExpenseElem.classList.add("paid");
+    }
+
+    return newExpenseElem;
+}
+
+// M2 Stage 1
+function getSummary(expenses) {
+    if(expenses.length > 0) {
+        return `Total Expenses: $${getTotal(expenses)}, Unpaid: $${getUnpaidTotal(expenses)}`;
+    } else {
+        return "No Expenses Yet, Add An Expense To Get Started";
+    }
+}
+
+function render() {
+    // clear the list
+    listContainer.textContent = "";
+    summaryElem.textContent = "";
+
+    // Check for empty state
+    if(expenses.length > 0) {
+        // loop data
+        expenses.forEach((expense) => {
+            // appends new list elements
+            listContainer.append(createExpenseElement(expense, getPriority(expense)));
+        });
+    } else {
+        // empty state
+    }
+
+    summaryElem.textContent = getSummary(expenses);
+
+    return null;
+}
+
 // ---------- output ----------
 
-// Stage 1
+// M1 Stage 1
 // console.log(describeExpense(expenses[0]));
 // console.log(getPriority(expenses[0]));
 // console.log("-----");
@@ -133,10 +189,13 @@ function getUnpaidTotal(expenses) {
 // console.log(getPriority(expenses[4]));
 // console.log("-----");
 
-// Stage 2
-for(const expense of expenses) {
-    console.log(describeExpense(expense));
-}
+// M1 Stage 2
+// for(const expense of expenses) {
+//     console.log(describeExpense(expense));
+// }
 
-console.log("Total:", getTotal(expenses));
-console.log("Unpaid:", getUnpaidTotal(expenses));
+// console.log("Total:", getTotal(expenses));
+// console.log("Unpaid:", getUnpaidTotal(expenses));
+
+// M2 Stage 1
+render();

@@ -380,6 +380,15 @@ The page loads. Then the user clicks the button **twice**.
 
 What's the full console output? How many times does the callback run?
 
+/*
+  "Setup starting"
+  "Setup done, count is 0"
+  "Clicked 1"
+  "Clicked 2"
+
+  Callback runs twice.
+*/
+
 ### 2. Submit your prediction
 
 Submit it using **this session's form link** from your mentor. Nobody else sees your answer — and once class starts, the form closes and you can't change it. So commit to what you actually think.
