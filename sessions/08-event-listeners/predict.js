@@ -12,18 +12,93 @@ console.log("predict.js running");
 // Warm up:
 // 1. What does `document.querySelector("#nope")` return when there's no such element?
 
-document.querySelector("#nope");
-// Undefined??
-
-
+// const element = document.querySelector("#nope");
+// console.log(element);
 
 // 2. `const x = ["a","b"].forEach((letter) => letter);` — what's in `x`?
+
+// const x = ["a", "b"].forEach((letter) => letter);
+
+// console.log(x);
+
 // 3. What's the difference between `greet` and `greet()`?
+// const btn = document.querySelector("#btn");
+
+// function sum(a, b) {
+//   console.log(a + b);
+// }
+
+// console.log(greet);
+// console.log(greet());
+
+// btn.addEventListener("click", () => sum(1, 2));
+
 // 4. Your `createTaskElement` has no `return`. What appears on the page?
+
+// function createTaskElement({ title, isDone }) {
+//   const item = document.createElement("li");
+
+//   item.textContent = title;
+
+//   if (isDone) {
+//     item.classList.add("done");
+//   }
+
+//   return item;
+// }
+
+// list.append(
+//   createTaskElement({
+//     title: "Buy Milk",
+//     isDone: true,
+//   }),
+// );
 
 // Prediction:
 // The goal is to allow a user to add a new task through a form, store it in an array of objects, and update the page dynamically.
 // A user types **"Pay rent"**, picks **Urgent** (`value="1"`), presses Enter:
+
+// const tasks = [];
+
+// const form = document.querySelector("#task-form");
+
+// const input = document.getElementById("task-input");
+
+// const prioritySelect = document.getElementById("priority-select");
+
+// const list = document.getElementById("task-list");
+
+// function priority({ isDone, userPriority }) {
+//   if (isDone) {
+//     return "Done";
+//   }
+
+//   if (userPriority === 1) {
+//     return "Urgent";
+//   } else if (userPriority === 2) {
+//     return "Medium";
+//   } else if (userPriority === 3) {
+//     return "Low";
+//   }
+
+//   return "To do";
+// }
+
+// function createTaskElement(task) {
+//   const item = document.createElement("li");
+
+//   item.textContent = `${task.userTitle} - ${priority(task)}`;
+
+//   return item;
+// }
+
+// function render() {
+//   list.textContent = "";
+
+//   tasks.forEach((task) => {
+//     list.append(createTaskElement(task));
+//   });
+// }
 
 // form.addEventListener("submit", (event) => {
 //   event.preventDefault();
@@ -31,6 +106,26 @@ document.querySelector("#nope");
 //   const title = input.value.trim();
 //   const priority = Number(prioritySelect.value);
 
-//   tasks.push({ id: Date.now(), title, isDone: false, priority });
+//   tasks.push({
+//     id: Date.now(),
+//     userTitle: title,
+//     isDone: false,
+//     userPriority: priority,
+//   });
 //   render();
 // });
+
+const button = document.getElementById("btn");
+let count = 0;
+console.log("Setup starting");
+
+button.addEventListener("click", () => {
+    count = count + 1;
+    console.log(`Clicked ${count}`)
+});
+
+console.log(`Setup done, count is ${count}`);
+
+/*
+    My prediction is that the console will show "Setup starting" and then "Setup done, count is 0." Then, every time the button is clicked, it will log "Clicked #" where # represents the number of times the button has been clicked.
+*/

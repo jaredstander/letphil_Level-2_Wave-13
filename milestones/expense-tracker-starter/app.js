@@ -75,6 +75,21 @@
     // - [X] An **empty state**: with no expenses, the list is empty and the summary says something sensible
     // - [X] `render()` called once at the bottom
 
+/*
+    Feedback after M2 Stage 1:
+
+    • M1 Stage 3 (output): getUnpaid, getLabels and findExpense are written but never called in the output section, so nothing shows a search for an expense that isn't there. Also, findExpense returns a text message when nothing matches, so any code using the result can't easily tell a real expense from "not found". What does find give back when there's no match, and where could an if check for that before you log?
+    I added test outputs for getUnpaid, getLabels, and findExpenses. Find expenses searches for something that I know is not one of the expense labels. It now returns what the find array method returns, which returns "undefined" when it cannot find a match that meets the given criteria. You could then check if findExpenses is "undefined" or not in a function like render to see if a result should be displayed or if you need to display a status message notifying the user that there is no result found.
+    [DONE]
+
+    • M1 Stage 3 (getUnpaidTotal): map is being used to add up a total. map is for building a new array, and the one it builds here gets thrown away because the callback doesn't return anything. The brief says to keep a for...of for sums. Which of your Stage 2 loops goes through the list to do something with each expense instead of adding numbers?
+    getUnpaidTotal, I reverted the function to remove map, and then edited it to use a filter first to get all of the unpaid expenses, and then it uses the for...of loop to total unpaid expenses instead.
+    [DONE]
+
+    • M2 Stage 1 (summary): the summary shows the total and the unpaid amount, but not how many expenses there are. Which property of an array tells you how many items it holds?
+    The ".length" property of an array tells you how many items it hold. I added a total number of expenses count to the summary that preceeds the expense costs.
+    [DONE]
+*/
 
 // ---------- data ----------
 
@@ -125,19 +140,12 @@ function getTotal(expenses) {
 // M1 Stage 2
 function getUnpaidTotal(expenses) {
     let unpaidTotal = 0;
+    const unpaidExpenses = expenses.filter((expense) => expense.paid === false);
 
-    // for(const expense of expenses) {
-    //     const { amount, paid } = expense;
-    //     if(!paid) {
-    //         unpaidTotal += amount;
-    //     }
-    // }
-    // M1 Stage 3:
-    expenses.map((expense) => {
-        if(!expense.paid) {
-            unpaidTotal += expense.amount;
-        }
-    });
+    for(const expense of unpaidExpenses) {
+        const { amount } = expense;
+        unpaidTotal += amount;
+    }
 
     return unpaidTotal;
 }
@@ -152,13 +160,8 @@ function getLabels(expenses) {
 }
 
 function findExpense(expenses, label) {
-    const expense = expenses.find((exp) => exp.label === label);
-
-    if(expense) {
-        return expense;
-    } else {
-        return "Error: Expense Not Found.";
-    }
+    // Updated to just return the result of find, which is undefined when no match is found.
+    return expenses.find((expense) => expense.label === label);
 }
 
 // M2 Stage 1
@@ -175,7 +178,7 @@ function createExpenseElement({label, amount, category, paid}, priority) {
 // M2 Stage 1
 function getSummary(expenses) {
     if(expenses.length > 0) {
-        return `Total Expenses: $${getTotal(expenses)}, Unpaid: $${getUnpaidTotal(expenses)}`;
+        return `${expenses.length} Expenses, Total Amount: $${getTotal(expenses)}, Unpaid: $${getUnpaidTotal(expenses)}`;
     } else {
         return "No Expenses Yet, Add An Expense To Get Started";
     }
@@ -221,13 +224,17 @@ function render() {
 // console.log(getPriority(expenses[4]));
 // console.log("-----");
 
-// M1 Stage 2
-// for(const expense of expenses) {
-//     console.log(describeExpense(expense));
-// }
+// M1 Stage 2 Test Output
+for(const expense of expenses) {
+    console.log(describeExpense(expense));
+}
+console.log("Total:", getTotal(expenses));
+console.log("Unpaid:", getUnpaidTotal(expenses));
 
-// console.log("Total:", getTotal(expenses));
-// console.log("Unpaid:", getUnpaidTotal(expenses));
+// M1 Stage 3 Test Output
+console.log("Expense Labels:", getLabels(expenses));
+console.log("Unpaid Expenses:", getUnpaid(expenses));
+console.log(findExpense(expenses, "Car Insurance"));
 
 // M2 Stage 1
 render();
