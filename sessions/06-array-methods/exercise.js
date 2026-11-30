@@ -17,6 +17,8 @@
     **Submit in `#lvl-2-homework-or-exercise-subm` before the next session.**
 
     Stuck? _"I got stuck at \_\_\_ and here's what I tried"_ is a great question — post it.
+
+        // Answer: ABC.
 */
 
 products = [
