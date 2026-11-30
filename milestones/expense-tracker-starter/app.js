@@ -58,14 +58,14 @@
     [DONE]
 */
 
-// ### Stage 3 — after Session 6 (array methods), due before Session 7
+// ### M1 Stage 3 — after Session 6 (array methods), due before Session 7
     // - [X] `getUnpaid(expenses)` — **returns** a new array of only the unpaid expenses, using `filter`
     // - [X] `getLabels(expenses)` — **returns** an array of just the labels, using `map`
     // - [X] `findExpense(expenses, label)` — **returns** the expense with that label, using `find`
     // - [X] Your output handles `findExpense` finding **nothing** — search for something that isn't there, and show a sensible message instead of crashing
     // - [X] Rewrite at least one of your Stage 2 loops with an array method, if one fits. Keep a `for...of` for any sum — that's fine
 
-// M2 Stage 1
+// ### M2 Stage 1
     // - [X] Three files: `index.html`, `style.css`, `app.js`, with `<script src="app.js" defer></script>`
     // - [X] Your M1 expenses array, with **an `id` added to every expense** (just number them 1, 2, 3 for now)
     // - [X] `createExpenseElement(expense)` — **destructure in the parameters**, return **one** `<li>`. It does not touch the page
