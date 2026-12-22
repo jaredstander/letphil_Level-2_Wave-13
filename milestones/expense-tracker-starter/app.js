@@ -91,26 +91,162 @@
     [DONE]
 */
 
+// ### M2 Stage 2
+// - [X] A **form** on the page: what the expense was, how much, and a category
+// - [X] Adding an expense:
+//   - [X] Listen for the form's **`submit`**, not the button's click
+//   - [X] `event.preventDefault()`
+//   - [X] The amount must end up as a **number**, not a string
+//   - [X] **Ignore empty input** — no blank expenses
+//   - [X] New expenses get a **unique id**
+//   - [X] Clear the inputs afterwards
+// - [X] **Mark paid / unpaid** — a button on each expense that flips it
+// - [X] **Delete** — a button on each expense that removes just that one
+// - [X] Every one of those changes the data, then calls `render()`. **Nothing pokes at the page directly**
+// - [X] Your file keeps the four sections: **data**, **data changes**, **drawing**, **listening**
+
+// ## M3 Stage 1 — after Session 9, due Session 10
+// - [X] Every change is saved: adding, marking paid, deleting
+// - [X] On load, expenses come from storage, not a hard-coded array
+// - [X] **A brand new visitor doesn't get a crash.** Test it: delete your key in DevTools → Application, then reload
+// - [X] Amounts come back as **numbers**. Add one, refresh, check the total still adds up
+// - [X] Order inside every data-change function: **change → save → render**
+
+// ## M3 Stage 2 — after Session 10, due Session 11
+// - [X] **One API call.** Suggested: convert your unpaid total into another currency with Frankfurter — free, no key, no sign-up:
+//       `https://api.frankfurter.dev/v1/latest?base=USD&symbols=EUR`
+//       **Open that URL in your browser first** and look at the shape before writing any code
+// - [X] Triggered by something the user does — a button, usually
+// - [X] A **loading message** while it's waiting
+// - [X] An **error message** if it fails, and the app still works afterwards
+// - [X] The loading and error messages are **part of your data**, shown by `render()` — not poked into the page
+// - [X] If the data you get back isn't in your app's shape, **translate it** before using it
+
 // ---------- data ----------
 
 // M1 Stage 1
-const expenses = [
-    { /* M2 Stage 1 */ id: 0, label: "Cell Phone", amount: 15, category: "utility", paid: true },
-    { /* M2 Stage 1 */ id: 1, label: "Internet", amount: 80, category: "utility", paid: false },
-    { /* M2 Stage 1 */ id: 2, label: "Car Repairs", amount: 150, category: "emergency", paid: true },
-    { /* M2 Stage 1 */ id: 3, label: "Laptop Charger", amount: 50, category: "personal", paid: true },
-    { /* M2 Stage 1 */ id: 4, label: "Video Game Console", amount: 400, category: "personal", paid: false },
-];
+// M2 Stage 2, const to let for adding and removing.
+// M3 Stage 1, commenting this out and using either empty for new or expenses loaded from localStorage
+// let expenses = [
+//     { /* M2 Stage 1 */ id: 0, label: "Cell Phone", amount: 15, category: "utility", paid: true },
+//     { /* M2 Stage 1 */ id: 1, label: "Internet", amount: 80, category: "utility", paid: false },
+//     { /* M2 Stage 1 */ id: 2, label: "Car Repairs", amount: 150, category: "emergency", paid: true },
+//     { /* M2 Stage 1 */ id: 3, label: "Laptop Charger", amount: 50, category: "personal", paid: true },
+//     { /* M2 Stage 1 */ id: 4, label: "Video Game Console", amount: 400, category: "personal", paid: false },
+// ];
+
+// M3 Stage 1
+let expenses = [];
+let currency = "USD";
 
 // M2 Stage 1
 const summaryElem = document.getElementById("summary");
+// M3 Stage 2
+const totalNumLabel = document.getElementById("total-number");
+const totalAmountLabel = document.getElementById("total-amount");
+const unpaidLabel = document.getElementById("unpaid-amount");
+
 const listContainer = document.getElementById("expense-list");
+
+// M2 Stage 2
+const addExpenseForm = document.getElementById("add-expense");
+const addExpenseName = document.getElementById("name");
+const addExpenseAmount= document.getElementById("amount");
+const addExpenseCat = document.getElementById("category");
+
+// M3 Stage 2
+const currencyButton = document.getElementById("currency-btn");
+const currencyStatus = document.getElementById("currency-status");
 
 // ---------- functions ----------
 
+// M3 Stage 1
+function loadExpenses() {
+    const expensesData = localStorage.getItem("expensesData");
+    const currencyData = localStorage.getItem("currency");
+
+    if(null === expensesData) {
+        // Do nothing
+    } else {
+        expenses = JSON.parse(localStorage.getItem("expensesData"));
+    }
+
+    if(null === currencyData) {
+        // Do nothing
+    } else {
+        currency = currencyData;
+        if(currency === "EUR") currencyButton.textContent = "Show in Dollars";
+    }
+}
+
+// M3 Stage 1
+function saveExpenses() {
+    localStorage.setItem("expensesData", JSON.stringify(expenses));
+    localStorage.setItem("currency", currency);
+}
+
+// M3 Stage 2
+function formatNumber(number) {
+    return `$${number.toFixed(2)}`; 
+}
+
+// M3 Stage 2
+async function convertUnpaidCurrency() {
+    // If this is displaying Euros, do the conversion
+    const eurosFetch = async () => {
+        currencyStatus.textContent = "Loading...";
+        const url = `https://api.frankfurter.dev/v1/latest?base=USD&symbols=EUR&amount=${Number(getUnpaidTotal(expenses))}`;
+
+        try {
+            const response = await fetch(url);
+
+            if (!response.ok) {
+                setTimeout(() => {
+                    currencyStatus.textContent = `❌ Error: ${response.status}`;
+                }, 500);
+                throw new Error(`Response status: ${response.status}`);
+            }
+
+            setTimeout(() => {
+                currencyStatus.textContent = `✓ Success!`;
+            }, 500);
+
+            return response.json();
+        } catch (error) {
+            setTimeout(() => {
+                currencyStatus.textContent = `❌ Error: ${error.message}`;
+            }, 500);
+
+            console.error(error.message);
+        }
+    }
+
+    const eurosData = await eurosFetch();
+    const euros = Number(eurosData.rates.EUR).toFixed(2);
+    unpaidLabel.textContent = `Unpaid Amount: €${euros}`;
+}
+
+function toggleCurrency() {
+    if(currency === "USD") {
+        currencyButton.textContent = "Show unpaid total in Dollars";
+        currency = "EUR";
+        convertUnpaidCurrency();
+    } else {
+        currencyButton.textContent = "Show in Euros";
+        currencyStatus.textContent = "USD ($)";
+        currency = "USD";
+    }
+
+    saveExpenses();
+    render();
+}
+
+// M3 Stage 2
+currencyButton.addEventListener("click", toggleCurrency);
+
 // M1 Stage 1
 function describeExpense(expense) {
-    return `${expense.label} — $${expense.amount} (${expense.category}, ${getPriority(expense)})`;
+    return `${expense.label} — ${expense.amount} (${expense.category}, ${getPriority(expense)})`;
 }
 
 // M1 Stage 1
@@ -165,29 +301,50 @@ function findExpense(expenses, label) {
 }
 
 // M2 Stage 1
-function createExpenseElement({label, amount, category, paid}, priority) {
+function createExpenseElement({id, label, amount, category, paid}, priority) {
     const newExpenseElem = document.createElement("li");
-    newExpenseElem.textContent = `${label} — $${amount} (${category}, ${priority})`;
+    newExpenseElem.textContent = `${label} — ${formatNumber(amount)} (${category}, ${priority})`;
+
+    // M2 Stage 2
+    const paidButton = document.createElement("button");
+    paidButton.addEventListener("click", () => { togglePaidStatus(id); });
+    newExpenseElem.append(paidButton);
+
+    // M2 Stage 2
+    const delButton = document.createElement("button");
+    delButton.textContent = "Delete Expense";
+    delButton.addEventListener("click", () => { deleteExpense(id); });
+    newExpenseElem.append(delButton);
+
     if(paid) {
         newExpenseElem.classList.add("paid");
+        // M2 Stage 2
+        paidButton.textContent = "Mark Unpaid";
+    } else {
+        // M2 Stage 2
+        paidButton.textContent = "Mark Paid";
     }
 
     return newExpenseElem;
 }
 
 // M2 Stage 1
-function getSummary(expenses) {
+function setSummary(expenses) {
     if(expenses.length > 0) {
-        return `${expenses.length} Expenses, Total Amount: $${getTotal(expenses)}, Unpaid: $${getUnpaidTotal(expenses)}`;
+        totalNumLabel.textContent = `${expenses.length} Expenses`;
+        totalAmountLabel.textContent = `Total Amount: ${formatNumber(getTotal(expenses))}`;
+        if(currency === "USD") unpaidLabel.textContent = `Unpaid Amount: ${formatNumber(getUnpaidTotal(expenses))}`;
     } else {
-        return "No Expenses Yet, Add An Expense To Get Started";
+        totalLabel.textContent = "No Expenses Yet, Add An Expense To Get Started";
+        paidLabel.textContent = "";
+        unpaidLabel.textContent = "";
     }
 }
 
 function render() {
     // clear the list
     listContainer.textContent = "";
-    summaryElem.textContent = "";
+    // summaryElem.textContent = "";
 
     // Check for empty state
     if(expenses.length > 0) {
@@ -200,9 +357,66 @@ function render() {
         // empty state
     }
 
-    summaryElem.textContent = getSummary(expenses);
+    setSummary(expenses);
+    if(currency === "EUR") convertUnpaidCurrency();
 
     return null;
+}
+
+// M2 Stage 2
+addExpenseForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    if(addExpenseName.value.trim() !== "") {
+        expenses.push({
+            id: Date.now(),
+            label: addExpenseName.value,
+            amount: Number(addExpenseAmount.value),
+            category: addExpenseCat.value,
+            paid: false
+        });
+
+        clearAddExpenseFromInputs();
+        // M3 Stage 1
+        saveExpenses();
+        render();
+    } else {
+        alert("Must Provide a Name for Expenses");
+    }
+});
+
+// M2 Stage 2
+function clearAddExpenseFromInputs() {
+    addExpenseName.value = "";
+    addExpenseAmount.value = "";
+    addExpenseCat.value = "";
+}
+
+// M2 Stage 2
+function togglePaidStatus(id) {
+    const expense = expenses.find((expense) => expense.id === id);
+    expense.paid = !expense.paid;
+
+    // M3 Stage 1
+    saveExpenses();
+
+    render();
+}
+
+// M2 Stage 2
+function deleteExpense(id) {
+    expenses = expenses.filter((expense) => expense.id !== id);
+
+    // M3 Stage 1
+    saveExpenses();
+
+    render();
+}
+
+// M3 Stage 1
+function init() {
+    loadExpenses();
+    render();
 }
 
 // ---------- output ----------
@@ -237,4 +451,7 @@ console.log("Unpaid Expenses:", getUnpaid(expenses));
 console.log(findExpense(expenses, "Car Insurance"));
 
 // M2 Stage 1
-render();
+// render();
+
+// M3 Stage 1
+init();
