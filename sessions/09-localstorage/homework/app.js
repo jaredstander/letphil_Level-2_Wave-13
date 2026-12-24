@@ -56,6 +56,9 @@ const defaultTasks = [
 // loadTasks() will fill it from localStorage (or from defaultTasks).
 let tasks = [];
 
+// Stretch Goals
+let priotiyFilter = null;
+
 // ----------------------------------------------------------
 // TASK 1 — saveTasks
 // ----------------------------------------------------------
@@ -263,11 +266,21 @@ function renderBoard() {
   inprogressList.innerHTML = "";
   doneList.innerHTML = "";
 
-  // Filter tasks in order to loop over them 
-  const todoTasks = tasks.filter(({status}) => status === "todo");
-  const inprogressTasks = tasks.filter(({status}) => status === "inprogress");
-  const doneTasks = tasks.filter(({status}) => status === "done");
+  // Filter tasks in order to loop over them
+  // Stretch Goals, let's use lets so we can redelcare by priority later
+  let todoTasks = tasks.filter(({status}) => status === "todo");
+  let inprogressTasks = tasks.filter(({status}) => status === "inprogress");
+  let doneTasks = tasks.filter(({status}) => status === "done");
 
+  // Stretch Goals
+  // Check for priority filter
+  if(priotiyFilter !== "all") {
+    todoTasks = todoTasks.filter(({priority}) => priority === priotiyFilter);
+    inprogressTasks = inprogressTasks.filter(({priority}) => priority === priotiyFilter);
+    doneTasks = doneTasks.filter(({priority}) => priority === priotiyFilter);
+  }
+
+  // Add the tasks to the board
   todoTasks.forEach((task) => todoList.append(createTaskCard(task)));
   inprogressTasks.forEach((task) => inprogressList.append(createTaskCard(task)));
   doneTasks.forEach((task) => doneList.append(createTaskCard(task)));
@@ -436,10 +449,13 @@ document.getElementById("clear-btn").addEventListener("click", handleClearAll);
 // Call init() at the bottom.
 
 function init() {
+  // Stretch Goals
+  priotiyFilter = loadFilter();
+  setFilter(priotiyFilter);
+  addFilterHandlers();
   // Load tasks--either default of saved--and then render the tasks to the board
   loadTasks();
   renderBoard();
-  const savedFilter = loadFilter();
 }
 
 // ----------------------------------------------------------
@@ -466,6 +482,35 @@ function init() {
 //
 // Write a comment: what other UI state might be worth persisting?
 
+// Stretch Goals stuff
+function addFilterHandlers() {
+  const filterList = document.getElementById("task-filters");
+  const filterButtons = filterList.querySelectorAll("button");
+
+  filterButtons.forEach((button) => {
+    button.addEventListener("click", (event) => {
+      setFilter(event.target.dataset.priority);
+    });
+  });
+}
+
+function setFilter(filterValue) {
+  const filterList = document.getElementById("task-filters");
+  const filterButtons = filterList.querySelectorAll("button");
+
+  filterButtons.forEach((button) => {
+    if(button.dataset.priority === filterValue) {
+      button.classList.add("selected");
+    } else {
+      button.classList.remove("selected");
+    }
+  });
+
+  saveFilter(filterValue);
+  priotiyFilter = filterValue;
+  renderBoard();
+}
+
 function saveFilter(filterValue) {
   localStorage.setItem("taskFilter", filterValue);
 }
@@ -473,6 +518,8 @@ function saveFilter(filterValue) {
 function loadFilter(filterValue) {
   return localStorage.getItem("taskFilter") || "all";
 }
+
+
 
 // In your filter click handler:
 // This above statement... I don't see any filter in the markup or the rest of this exercise.

@@ -32,8 +32,8 @@
     </header>
 
     <div class="add-task-bar">
-      <input type="text"  id="task-title-input"    placeholder="Task title..."   />
-      <input type="text"  id="task-assignee-input" placeholder="Assignee..."     />
+      <input type="text" id="task-title-input" placeholder="Task title..." />
+      <input type="text" id="task-assignee-input" placeholder="Assignee..." />
       <select id="task-priority-input">
         <option value="low">Low</option>
         <option value="medium" selected>Medium</option>
@@ -45,6 +45,16 @@
         <option value="done">Done</option>
       </select>
       <button id="add-task-btn">+ Add Task</button>
+    </div>
+
+    <div class="filter-task-bar">
+      <p>Filter by Priority:</p>
+      <ul id="task-filters" class="filters">
+        <li><button id="filter-all" data-priority="all" class="priority-filter all selected" type="button">All</button></li>
+        <li><button id="filter-low" data-priority="low" class="priority-filter low" type="button">Low Priority</button></li>
+        <li><button id="filter-med" data-priority="medium" class="priority-filter med" type="button">Medium Priority</button></li>
+        <li><button id="filter-high" data-priority="high" class="priority-filter high" type="button">High Priority</button></li>
+      </ul>
     </div>
 
     <main class="board">
@@ -68,6 +78,6 @@
       </div>
     </main>
 
-    <script src="debug.js"></script>
+    <script src="app.js"></script>
   </body>
 </html>
